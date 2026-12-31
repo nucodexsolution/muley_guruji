@@ -30,6 +30,14 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload --port 4000
 ```
 
+## Hostinger Deployment
+1. **Hostinger Node.js Web App** (Recommended — runs API + Admin + Frontend):
+   - Build command: `npm run build`
+   - Start command: `npm start`
+   - Environment variables (optional): `JWT_SECRET=<your-strong-secret>`
+2. **Hostinger Static Hosting** (Frontend only):
+   - Run `npm --prefix frontend run build` and deploy the generated `frontend/dist/` folder.
+
 ## Admin Panel (`/admin`)
 Default seeded demo accounts (password: `GurujiAdmin@2027`):
 - `admin@muleyguruji.com` (`super_admin`)
