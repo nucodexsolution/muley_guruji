@@ -1,5 +1,4 @@
 node_modules/
-frontend/dist/
 backend-node/data/*.db
 backend-node/data/*.db-*
 backend-python/data/*.db
