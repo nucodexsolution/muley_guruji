@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Calendar, CheckSquare, ChevronDown, ChevronRight, ArrowRight, ShieldCheck, Sparkles, Flame } from 'lucide-react';
 import { apiGet } from '../api';
 import EnquiryForm from '../components/EnquiryForm';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function RitualDetailPage({ category = 'puja-vidhi' }) {
   const { slug } = useParams();
@@ -10,6 +11,7 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
   const [sidebarList, setSidebarList] = useState([]);
   const [error, setError] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
+  const { t, tService } = useLanguage();
 
   useEffect(() => {
     setError('');
@@ -27,19 +29,20 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
         <div className="card">
           <h1>Ritual Not Found</h1>
           <p>{error}</p>
-          <Link to={`/${category}`} className="btn btn-primary">Back to Directory</Link>
+          <Link to={`/${category}`} className="btn btn-primary">{t.nav.allPujas}</Link>
         </div>
       </div>
     );
   }
 
   if (!data) {
-    return <div className="section container"><p>Loading ritual details...</p></div>;
+    return <div className="section container"><p>{t.services.loading}</p></div>;
   }
 
   const { service, related } = data;
-  const catLabel = category === 'yadnya-havan' ? 'Yadnya & Havan' : category === 'vastu' ? 'Vastu' : 'Puja & Vidhi';
-  const sidebarTitle = category === 'yadnya-havan' ? 'Our Yadnyas & Havan' : category === 'vastu' ? 'Vastu Services' : 'Our Puja Services';
+  const tr = tService(service.slug, service.title, service.short_description);
+  const catLabel = category === 'yadnya-havan' ? t.nav.yagnasHavans : category === 'vastu' ? t.nav.vastu : t.nav.pujaVidhis;
+  const sidebarTitle = category === 'yadnya-havan' ? t.detail.ourYadnyas : category === 'vastu' ? t.detail.ourVastu : t.detail.ourPujaServices;
   const BulletIcon = category === 'yadnya-havan' ? Flame : Sparkles;
 
   const heroBg =
@@ -51,25 +54,24 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
 
   return (
     <div>
-      {/* Full-bleed Background Hero */}
       <section className="hero-section" style={{ minHeight: 340 }}>
-        <div className="hero-bg-image" style={{ backgroundImage: `url('${heroBg}')` }} role="img" aria-label={service.title} />
+        <div className="hero-bg-image" style={{ backgroundImage: `url('${heroBg}')` }} role="img" aria-label={tr.title} />
         <div className="hero-bg-fade" style={{ background: 'linear-gradient(90deg, rgba(251,246,238,0.94) 0%, rgba(251,246,238,0.85) 55%, rgba(251,246,238,0.35) 100%)' }} />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-content" style={{ maxWidth: 620, textAlign: 'left' }}>
             <nav aria-label="Breadcrumb" style={{ fontSize: '0.85rem', color: 'var(--muted-text)', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-              <Link to="/">Home</Link>
+              <Link to="/">{t.nav.home}</Link>
               <ChevronRight size={14} />
               <Link to={`/${category}`}>{catLabel}</Link>
               <ChevronRight size={14} />
-              <span style={{ fontWeight: 600, color: 'var(--maroon)' }}>{service.title}</span>
+              <span style={{ fontWeight: 600, color: 'var(--maroon)' }}>{tr.title}</span>
             </nav>
-            <h1 className="hero-title" style={{ marginBottom: '0.5rem' }}>{service.title}</h1>
-            <p style={{ color: 'var(--deep-text)', marginBottom: '1.25rem' }}>{service.short_description}</p>
+            <h1 className="hero-title" style={{ marginBottom: '0.5rem' }}>{tr.title}</h1>
+            <p style={{ color: 'var(--deep-text)', marginBottom: '1.25rem' }}>{tr.desc}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-              <a href="#enquire" className="btn btn-primary">Enquire for this Puja →</a>
+              <a href="#enquire" className="btn btn-primary">{t.detail.enquirePuja}</a>
               <Link to="/hindu-calendar/2027/1" className="btn btn-secondary">
-                <Calendar size={16} /> Check Muhurta Calendar
+                <Calendar size={16} /> {t.detail.checkMuhurta}
               </Link>
             </div>
           </div>
@@ -78,56 +80,57 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
 
       <div className="section">
         <div className="container detail-sidebar-layout">
-          {/* Left Sidebar matching Panel 2 & Panel 6 */}
           <aside className="detail-sticky" style={{ display: 'grid', gap: '1.25rem' }}>
             <div className="sidebar-menu-card">
               <h2 style={{ fontSize: '1.35rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--gold-soft)', marginBottom: '0.65rem' }}>
                 {sidebarTitle}
               </h2>
               <div style={{ display: 'grid', gap: '0.2rem' }}>
-                {sidebarList.map((item) => (
-                  <Link
-                    key={item.slug}
-                    to={`/${category}/${item.slug}`}
-                    className={`sidebar-menu-link ${item.slug === slug ? 'active' : ''}`}
-                  >
-                    <BulletIcon size={14} color="#C59B27" style={{ flexShrink: 0 }} />
-                    <span>{item.title}</span>
-                  </Link>
-                ))}
+                {sidebarList.map((item) => {
+                  const itemTr = tService(item.slug, item.title, item.short_description);
+                  return (
+                    <Link
+                      key={item.slug}
+                      to={`/${category}/${item.slug}`}
+                      className={`sidebar-menu-link ${item.slug === slug ? 'active' : ''}`}
+                    >
+                      <BulletIcon size={14} color="#C59B27" style={{ flexShrink: 0 }} />
+                      <span>{itemTr.title}</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 
             {service.last_reviewed && (
               <div className="card" style={{ padding: '1rem', fontSize: '0.82rem', color: 'var(--muted-text)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: 'var(--maroon)', marginBottom: '0.25rem' }}>
-                  <ShieldCheck size={15} color="#C59B27" /> Verified Guidance
+                  <ShieldCheck size={15} color="#C59B27" /> {t.detail.verifiedGuidance}
                 </div>
-                Reviewed by {service.reviewer_name || 'Purohit Mukund Muley'}<br />
-                Last reviewed: {service.last_reviewed}
+                {t.detail.reviewedBy} {service.reviewer_name || t.brandName}<br />
+                {t.detail.lastReviewed}: {service.last_reviewed}
               </div>
             )}
           </aside>
 
-          {/* Right Main Content */}
           <div style={{ display: 'grid', gap: '1.25rem' }}>
             <section className="card">
-              <h2 style={{ fontSize: '1.55rem' }}>Overview &amp; Religious Context</h2>
+              <h2 style={{ fontSize: '1.55rem' }}>{t.detail.overviewTitle}</h2>
               <p style={{ marginBottom: 0 }}>{service.overview}</p>
             </section>
 
             <section className="card">
-              <h2 style={{ fontSize: '1.55rem' }}>Why &amp; When Performed</h2>
-              <p><strong>Significance:</strong> {service.why_performed}</p>
-              <p style={{ marginBottom: 0 }}><strong>Suitable Occasions:</strong> {service.when_performed}</p>
+              <h2 style={{ fontSize: '1.55rem' }}>{t.detail.whyWhenTitle}</h2>
+              <p><strong>{t.detail.significance}</strong> {service.why_performed}</p>
+              <p style={{ marginBottom: 0 }}><strong>{t.detail.occasions}</strong> {service.when_performed}</p>
             </section>
 
             <section className="card">
-              <h2 style={{ fontSize: '1.55rem' }}>Step-by-Step Vidhi</h2>
+              <h2 style={{ fontSize: '1.55rem' }}>{t.detail.vidhiTitle}</h2>
               <div style={{ display: 'grid', gap: '0.75rem', marginTop: '0.75rem' }}>
                 {(service.vidhi_steps || []).map((st) => (
                   <div key={st.step} style={{ padding: '0.85rem 1rem', borderRadius: 10, background: 'var(--bg-sandalwood)', border: '1px solid var(--gold-soft)' }}>
-                    <strong style={{ color: 'var(--maroon)' }}>Step {st.step}: {st.title}</strong>
+                    <strong style={{ color: 'var(--maroon)' }}>{t.services.stepLabel} {st.step}: {st.title}</strong>
                     <div style={{ fontSize: '0.93rem', marginTop: '0.2rem' }}>{st.description}</div>
                   </div>
                 ))}
@@ -135,7 +138,7 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
             </section>
 
             <section className="card">
-              <h2 style={{ fontSize: '1.55rem' }}>What Things Are Needed (Samagri)</h2>
+              <h2 style={{ fontSize: '1.55rem' }}>{t.detail.samagriTitle}</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginTop: '0.75rem' }}>
                 {(service.samagri || []).map((grp) => (
                   <div key={grp.category} style={{ padding: '1rem', borderRadius: 10, background: 'var(--bg-sandalwood)', border: '1px solid var(--gold-soft)' }}>
@@ -153,7 +156,7 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
             </section>
 
             <section className="card">
-              <h2 style={{ fontSize: '1.55rem' }}>Mantras &amp; How Guruji Guides You</h2>
+              <h2 style={{ fontSize: '1.55rem' }}>{t.detail.mantrasTitle}</h2>
               {(service.mantras || []).map((m, idx) => (
                 <div key={idx} style={{ padding: '1rem', borderRadius: 10, background: '#FBF0D9', border: '1px solid var(--gold)', marginBottom: '1rem' }}>
                   <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--maroon)' }}>{m.title}</div>
@@ -161,11 +164,11 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
                   <div style={{ fontSize: '0.9rem', color: 'var(--muted-text)' }}>{m.meaning}</div>
                 </div>
               ))}
-              <p style={{ marginBottom: 0 }}><strong>Preparation Note:</strong> {service.guruji_guidance}</p>
+              <p style={{ marginBottom: 0 }}><strong>{t.detail.prepNote}</strong> {service.guruji_guidance}</p>
             </section>
 
             <section className="card">
-              <h2 style={{ fontSize: '1.55rem' }}>Frequently Asked Questions</h2>
+              <h2 style={{ fontSize: '1.55rem' }}>{t.detail.faqTitle}</h2>
               <div style={{ display: 'grid', gap: '0.65rem', marginTop: '0.75rem' }}>
                 {(service.faqs || []).map((f, i) => (
                   <div key={i} style={{ border: '1px solid var(--gold-soft)', borderRadius: 10, overflow: 'hidden' }}>
@@ -191,26 +194,29 @@ export default function RitualDetailPage({ category = 'puja-vidhi' }) {
 
             {related && related.length > 0 && (
               <section>
-                <h2 style={{ fontSize: '1.55rem', marginBottom: '0.75rem' }}>Related Services</h2>
+                <h2 style={{ fontSize: '1.55rem', marginBottom: '0.75rem' }}>{t.detail.relatedTitle}</h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
-                  {related.map((rel) => (
-                    <Link key={rel.slug} to={`/${rel.category_slug}/${rel.slug}`} className="card">
-                      <strong style={{ color: 'var(--maroon)' }}>{rel.title}</strong>
-                      <p style={{ fontSize: '0.85rem', color: 'var(--muted-text)', margin: '0.35rem 0 0' }}>{rel.short_description}</p>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', marginTop: '0.6rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--saffron)' }}>
-                        Explore <ArrowRight size={14} />
-                      </span>
-                    </Link>
-                  ))}
+                  {related.map((rel) => {
+                    const relTr = tService(rel.slug, rel.title, rel.short_description);
+                    return (
+                      <Link key={rel.slug} to={`/${rel.category_slug}/${rel.slug}`} className="card">
+                        <strong style={{ color: 'var(--maroon)' }}>{relTr.title}</strong>
+                        <p style={{ fontSize: '0.85rem', color: 'var(--muted-text)', margin: '0.35rem 0 0' }}>{relTr.desc}</p>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', marginTop: '0.6rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--saffron)' }}>
+                          {t.detail.explore} <ArrowRight size={14} />
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </section>
             )}
 
             <div id="enquire">
               <EnquiryForm
-                defaultService={service.title}
+                defaultService={tr.title}
                 sourcePage={`/${category}/${service.slug}`}
-                ctaLabel={`Enquire for ${service.title}`}
+                ctaLabel={t.detail.enquirePuja}
               />
             </div>
           </div>

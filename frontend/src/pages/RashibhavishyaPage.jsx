@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Lock, Sparkles, Compass } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Lock, Compass } from 'lucide-react';
 import { apiGet, apiSend } from '../api';
 import BookGurujiBanner from '../components/BookGurujiBanner';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function RashibhavishyaPage() {
   const [rashis, setRashis] = useState([]);
@@ -17,6 +18,7 @@ export default function RashibhavishyaPage() {
   });
   const [statusMsg, setStatusMsg] = useState('');
   const [errMsg, setErrMsg] = useState('');
+  const { t, tRashi } = useLanguage();
 
   useEffect(() => {
     apiGet('/rashis').then((d) => setRashis(d.rashis || [])).catch(() => {});
@@ -46,49 +48,47 @@ export default function RashibhavishyaPage() {
 
   return (
     <div>
-      {/* Exact Replica of Jyotish.png Hero */}
       <section className="hero-section">
         <div
           className="hero-bg-image"
           style={{ backgroundImage: `url('/images/jyotish-kundali-visual.png')` }}
           role="img"
-          aria-label="Purohit Mukund Muley consulting Vedic Jyotish Panchang"
+          aria-label={t.jyotish.title}
         />
         <div className="hero-bg-fade" />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-content" style={{ maxWidth: 600 }}>
-            <div className="hero-eyebrow">4 Dashak (40+ Years) of Dedicated Service</div>
+            <div className="hero-eyebrow">{t.home.eyebrow}</div>
             <div className="gold-divider" style={{ margin: '0.2rem auto 0.65rem' }}>
-              <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Since 1986</span>
+              <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{t.home.since}</span>
             </div>
-            <h1 className="hero-title">Authentic Vedic Jyotish Consultation</h1>
+            <h1 className="hero-title">{t.jyotish.title}</h1>
             <p style={{ fontSize: '1.08rem', fontWeight: 600, color: 'var(--deep-text)', margin: '0 0 0.65rem' }}>
-              Unlock the Wisdom of Your Stars with Personalized Kundali, Matchmaking &amp; Muhurat Guidance
+              {t.jyotish.sub1}
             </p>
             <p style={{ fontSize: '0.94rem', color: 'var(--muted-text)', margin: '0 0 1rem' }}>
-              Rooted in decades of authentic Vedic astrological tradition, Purohit Mukund Muley offers precise birth chart analysis, planetary remedies, and auspicious timings to illuminate your life path and decisions.
+              {t.jyotish.sub2}
             </p>
             <div style={{ fontWeight: 600, color: 'var(--maroon)', fontSize: '0.92rem', marginBottom: '1rem' }}>
-              Consultation with Purohit Mukund Muley (Muley Guruji)
+              {t.jyotish.consultationWith}
             </div>
-            <a href="#schedule-jyotish" className="btn btn-primary">Book Your Consultation →</a>
+            <a href="#schedule-jyotish" className="btn btn-primary">{t.jyotish.bookBtn}</a>
 
             <div className="grid-4" style={{ marginTop: '1.75rem', paddingTop: '1rem', borderTop: '1px solid var(--gold-soft)' }}>
-              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>40+ Years</strong><small style={{ color: 'var(--muted-text)' }}>Experience</small></div>
-              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>Authentic</strong><small style={{ color: 'var(--muted-text)' }}>Vedic Astrologer</small></div>
-              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>10,000+</strong><small style={{ color: 'var(--muted-text)' }}>Charts Studied</small></div>
-              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>Personalized</strong><small style={{ color: 'var(--muted-text)' }}>Remedies</small></div>
+              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>{t.jyotish.stat1V}</strong><small style={{ color: 'var(--muted-text)' }}>{t.jyotish.stat1L}</small></div>
+              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>{t.jyotish.stat2V}</strong><small style={{ color: 'var(--muted-text)' }}>{t.jyotish.stat2L}</small></div>
+              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>{t.jyotish.stat3V}</strong><small style={{ color: 'var(--muted-text)' }}>{t.jyotish.stat3L}</small></div>
+              <div><strong style={{ color: 'var(--maroon)', display: 'block' }}>{t.jyotish.stat4V}</strong><small style={{ color: 'var(--muted-text)' }}>{t.jyotish.stat4L}</small></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Sacred Jyotish Services */}
       <section className="section">
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2.15rem' }}>Our Sacred Jyotish Services</h2>
+          <h2 style={{ fontSize: '2.15rem' }}>{t.jyotish.servicesTitle}</h2>
           <p style={{ color: 'var(--muted-text)', margin: '0 0 1.75rem' }}>
-            Personalized Astrological Guidance for Every Life Decision
+            {t.jyotish.servicesSub}
           </p>
 
           <div className="grid-4" style={{ textAlign: 'left' }}>
@@ -108,17 +108,16 @@ export default function RashibhavishyaPage() {
           </div>
 
           <div className="gold-divider" style={{ marginTop: '1.75rem' }}>
-            <Link to="/puja-vidhi/navagraha-shanti-puja" className="btn btn-primary">View All Remedies →</Link>
+            <Link to="/puja-vidhi/navagraha-shanti-puja" className="btn btn-primary">{t.jyotish.viewRemedies}</Link>
           </div>
         </div>
       </section>
 
-      {/* Your Consultation Deliverables Scroll */}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2.05rem' }}>Your Consultation Deliverables</h2>
+          <h2 style={{ fontSize: '2.05rem' }}>{t.jyotish.deliverablesTitle}</h2>
           <p style={{ color: 'var(--muted-text)', margin: '0 0 1.25rem' }}>
-            What you receive during and after your Vedic Jyotish session
+            {t.jyotish.deliverablesSub}
           </p>
 
           <div className="scroll-wide">
@@ -135,14 +134,13 @@ export default function RashibhavishyaPage() {
         </div>
       </section>
 
-      {/* Schedule Your Jyotish Consultation Form */}
       <section id="schedule-jyotish" className="section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: 740 }}>
           <form className="ornate-box" onSubmit={handleSubmit}>
             <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
-              <h2 style={{ fontSize: '2rem', marginBottom: '0.2rem' }}>Schedule Your Jyotish Consultation</h2>
+              <h2 style={{ fontSize: '2rem', marginBottom: '0.2rem' }}>{t.jyotish.formTitle}</h2>
               <p style={{ color: 'var(--muted-text)', margin: 0, fontSize: '0.92rem' }}>
-                Provide your birth details below for an accurate Kundali analysis
+                {t.jyotish.formSub}
               </p>
             </div>
 
@@ -154,13 +152,13 @@ export default function RashibhavishyaPage() {
             )}
 
             <div className="form-grid-2">
-              <div className="form-field"><label>Full Name</label><input className="form-control" required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} placeholder="Enter your full name" /></div>
-              <div className="form-field"><label>Phone Number</label><input className="form-control" required value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} placeholder="+91 Mobile Number" /></div>
-              <div className="form-field"><label>Date of Birth</label><input type="date" className="form-control" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} /></div>
-              <div className="form-field"><label>Time of Birth</label><input className="form-control" value={form.tob} onChange={(e) => setForm({ ...form, tob: e.target.value })} placeholder="HH:MM AM/PM (Exact or approx.)" /></div>
-              <div className="form-field"><label>Place of Birth</label><input className="form-control" value={form.pob} onChange={(e) => setForm({ ...form, pob: e.target.value })} placeholder="City, State, Country" /></div>
+              <div className="form-field"><label>{t.contact.fullName}</label><input className="form-control" required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} placeholder={t.form.namePh} /></div>
+              <div className="form-field"><label>{t.form.mobile}</label><input className="form-control" required value={form.mobile} onChange={(e) => setForm({ ...form, mobile: e.target.value })} placeholder="+91 9822659451" /></div>
+              <div className="form-field"><label>{t.jyotish.dob}</label><input type="date" className="form-control" value={form.dob} onChange={(e) => setForm({ ...form, dob: e.target.value })} /></div>
+              <div className="form-field"><label>{t.jyotish.tob}</label><input className="form-control" value={form.tob} onChange={(e) => setForm({ ...form, tob: e.target.value })} placeholder="HH:MM AM/PM" /></div>
+              <div className="form-field"><label>{t.jyotish.pob}</label><input className="form-control" value={form.pob} onChange={(e) => setForm({ ...form, pob: e.target.value })} placeholder="Nashik, Maharashtra" /></div>
               <div className="form-field">
-                <label>Service Needed</label>
+                <label>{t.jyotish.serviceNeeded}</label>
                 <select className="form-control" value={form.interested_service} onChange={(e) => setForm({ ...form, interested_service: e.target.value })}>
                   <option>Janma Kundali Analysis</option>
                   <option>Vivah Gun Milan (Matchmaking)</option>
@@ -171,36 +169,35 @@ export default function RashibhavishyaPage() {
             </div>
 
             <div className="form-field">
-              <label>Your Key Question / Concern</label>
-              <textarea className="form-control" rows={2} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Describe what you would like Guruji to focus on..." />
+              <label>{t.jyotish.keyQuestion}</label>
+              <textarea className="form-control" rows={2} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t.form.msgPh} />
             </div>
 
             <div style={{ textAlign: 'center' }}>
-              <button type="submit" className="btn btn-primary">Request Jyotish Session →</button>
+              <button type="submit" className="btn btn-primary">{t.jyotish.requestSession}</button>
               <div style={{ fontSize: '0.78rem', color: 'var(--muted-text)', marginTop: '0.6rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.35rem' }}>
-                <Lock size={13} /> Your birth details are kept strictly sacred, confidential, and secure.
+                <Lock size={13} /> {t.jyotish.privacyNote}
               </div>
             </div>
           </form>
         </div>
       </section>
 
-      {/* Rashibhavishya 2027 (12 Rashis) */}
       <section className="section section-ivory">
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <span className="badge" style={{ marginBottom: '0.5rem' }}><Compass size={14} /> 12 Annual &amp; 144 Monthly Records</span>
-            <h2 style={{ fontSize: '2.15rem' }}>Rashibhavishya 2027</h2>
-            <p style={{ color: 'var(--muted-text)', margin: 0 }}>Select your Rashi for 2027 annual and monthly Vedic guidance</p>
+            <span className="badge" style={{ marginBottom: '0.5rem' }}><Compass size={14} /> {t.jyotish.rashi2027Badge}</span>
+            <h2 style={{ fontSize: '2.15rem' }}>{t.jyotish.rashi2027Title}</h2>
+            <p style={{ color: 'var(--muted-text)', margin: 0 }}>{t.jyotish.rashi2027Sub}</p>
           </div>
           <div className="grid-4">
             {rashis.map((r) => (
               <Link key={r.slug} to={`/jyotish/rashibhavishya/2027/${r.slug}`} className="card" style={{ textAlign: 'center', padding: '1.15rem' }}>
                 <div style={{ fontFamily: "'Noto Sans Devanagari', serif", fontSize: '1.25rem', fontWeight: 700, color: 'var(--maroon)' }}>{r.devanagari}</div>
-                <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--maroon)' }}>{r.name} ({r.english_name})</div>
+                <div style={{ fontWeight: 700, fontSize: '1.1rem', color: 'var(--maroon)' }}>{tRashi(r.slug, r.name)} ({r.english_name})</div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--saffron)', marginTop: '0.2rem' }}>{r.ruling_planet}</div>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', marginTop: '0.45rem', fontSize: '0.82rem', fontWeight: 600, color: 'var(--maroon)' }}>
-                  Read 2027 <ArrowRight size={13} />
+                  {t.jyotish.read2027} <ArrowRight size={13} />
                 </span>
               </Link>
             ))}
@@ -208,7 +205,7 @@ export default function RashibhavishyaPage() {
         </div>
       </section>
 
-      <BookGurujiBanner subtitle="for Your Next Puja, Yagna or Astrological Consultation" />
+      <BookGurujiBanner />
     </div>
   );
 }

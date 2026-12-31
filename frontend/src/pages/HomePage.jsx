@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Flame, Compass, Home, Sparkles, BookOpen, ShieldCheck,
+  Flame, Home, Sparkles, BookOpen, ShieldCheck,
   Users, ArrowRight, CheckCircle2
 } from 'lucide-react';
 import { apiGet } from '../api';
 import { KalashIcon, HavanIcon, PadukaIcon, GaneshaIcon, ChakraIcon, LotusIcon } from '../components/VedicIcons';
+import BookGurujiBanner from '../components/BookGurujiBanner';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function HomePage() {
   const [calendarHighlights, setCalendarHighlights] = useState([]);
   const [rashis, setRashis] = useState([]);
+  const { t, tRashi } = useLanguage();
 
   useEffect(() => {
     apiGet('/calendar/2027/1?locationId=1')
@@ -21,82 +24,82 @@ export default function HomePage() {
   }, []);
 
   const sacredCards = [
-    { title: 'Puja Vidhis', Icon: KalashIcon, to: '/puja-vidhi' },
-    { title: 'Yagnas & Havans', Icon: HavanIcon, to: '/yadnya-havan' },
-    { title: 'Samskaras', Icon: PadukaIcon, to: '/puja-vidhi/vivah-sanskar' },
-    { title: 'Special Pujas', Icon: GaneshaIcon, to: '/puja-vidhi/ganesh-puja-ganesh-sthapana' },
-    { title: 'Jyotish Consultation', Icon: ChakraIcon, to: '/jyotish' },
-    { title: 'Vastu Guidance', Icon: () => <Home size={32} color="#C59B27" />, to: '/vastu' },
+    { title: t.home.cardPuja, Icon: KalashIcon, to: '/puja-vidhi' },
+    { title: t.home.cardYagna, Icon: HavanIcon, to: '/yadnya-havan' },
+    { title: t.home.cardSamskara, Icon: PadukaIcon, to: '/puja-vidhi/vivah-sanskar' },
+    { title: t.home.cardSpecial, Icon: GaneshaIcon, to: '/puja-vidhi/ganesh-puja-ganesh-sthapana' },
+    { title: t.home.cardJyotish, Icon: ChakraIcon, to: '/jyotish' },
+    { title: t.home.cardVastu, Icon: () => <Home size={32} color="#C59B27" />, to: '/vastu' },
   ];
 
   return (
     <div>
-      {/* 1. HERO SECTION - Seamless Full-Bleed Reference Match */}
+      {/* 1. HERO SECTION */}
       <section className="hero-section">
         <div
           className="hero-bg-image"
           style={{ backgroundImage: `url('/images/home-hero-banner.png')` }}
           role="img"
-          aria-label="Purohit Mukund Muley performing Vedic Havan"
+          aria-label={t.brandName}
         />
         <div className="hero-bg-fade" />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-content">
-            <div className="hero-eyebrow">4 Dashak (40+ Years) of Dedicated Service</div>
+            <div className="hero-eyebrow">{t.home.eyebrow}</div>
             <div className="gold-divider" style={{ margin: '0.25rem auto 0.7rem' }}>
-              <span style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--deep-text)' }}>Since 1986</span>
+              <span style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--deep-text)' }}>{t.home.since}</span>
             </div>
 
             <h1 className="hero-title">
-              Purohit Mukund Muley
-              <span style={{ display: 'block', fontSize: '0.82em', fontWeight: 700 }}>(Muley Guruji)</span>
+              {t.brandName}
+              <span style={{ display: 'block', fontSize: '0.82em', fontWeight: 700 }}>({t.brandAlias})</span>
             </h1>
 
             <p style={{ fontSize: '1.15rem', color: 'var(--deep-text)', maxWidth: 480, margin: '0 auto 1rem' }}>
-              Your Trusted Guide in Vedic Karmakand,<br />Jyotish and Vastu
+              {t.home.heroSubtitle1}<br />{t.home.heroSubtitle2}
             </p>
 
             <div className="hero-pillars">
               <Link to="/puja-vidhi" className="pillar-item">
                 <span className="pillar-circle"><LotusIcon size={30} /></span>
-                <span>Vedic Karmakand</span>
+                <span>{t.home.pillarKarmakand}</span>
               </Link>
               <Link to="/jyotish" className="pillar-item">
                 <span className="pillar-circle"><ChakraIcon size={30} /></span>
-                <span>Jyotish</span>
+                <span>{t.home.pillarJyotish}</span>
               </Link>
               <Link to="/vastu" className="pillar-item">
                 <span className="pillar-circle"><Home size={26} color="#C59B27" /></span>
-                <span>Vastu</span>
+                <span>{t.home.pillarVastu}</span>
               </Link>
               <Link to="/yadnya-havan" className="pillar-item">
                 <span className="pillar-circle"><Flame size={26} color="#C59B27" /></span>
-                <span>Yagnas &amp; Havans</span>
+                <span>{t.home.pillarYagnas}</span>
               </Link>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
               <Link to="/puja-vidhi" className="btn btn-primary">
-                Explore Our Services <ArrowRight size={16} />
+                {t.home.exploreServices}
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. OUR SACRED SERVICES - Soft Rounded Container + 6-Card Grid */}
+      {/* 2. OUR SACRED SERVICES */}
       <section className="section">
         <div className="container">
           <div className="sacred-panel" style={{ textAlign: 'center' }}>
-            <h2 style={{ fontSize: '2.25rem' }}>Our Sacred Services</h2>
+            <h2 style={{ fontSize: '2.25rem' }}>{t.home.sacredServicesTitle}</h2>
             <p style={{ color: 'var(--muted-text)', margin: '0.2rem 0 0' }}>
-              12 Puja Vidhis &amp; Samskaras &nbsp;|&nbsp; 9 Vedic Yagnas &amp; Havans
+              {t.home.sacredServicesSub}
             </p>
 
             <div className="services-6-grid">
               {sacredCards.map(({ title, Icon, to }) => (
-                <Link key={title} to={to} className="sacred-card">
+                <Link key={to + title} to={to} className="sacred-card">
                   <span className="sacred-card-icon">
                     <Icon size={34} />
                   </span>
@@ -109,14 +112,14 @@ export default function HomePage() {
 
             <div className="gold-divider" style={{ marginTop: '1.85rem', marginBottom: 0 }}>
               <Link to="/puja-vidhi" className="btn btn-primary">
-                View All Services <ArrowRight size={16} />
+                {t.home.viewAllServices}
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. ABOUT MULEY GURUJI - Temple Arch + Legacy + Dharma Scroll */}
+      {/* 3. ABOUT MULEY GURUJI */}
       <section className="section" style={{ paddingTop: '1rem' }}>
         <div className="container legacy-grid">
           <div className="temple-arch-frame">
@@ -127,27 +130,26 @@ export default function HomePage() {
           </div>
 
           <div>
-            <div className="hero-eyebrow" style={{ marginBottom: '0.25rem' }}>About Muley Guruji</div>
+            <div className="hero-eyebrow" style={{ marginBottom: '0.25rem' }}>{t.home.aboutEyebrow}</div>
             <h2 style={{ fontSize: '2.15rem', marginBottom: '0.75rem' }}>
-              A Legacy of Faith &amp; Knowledge
+              {t.home.legacyTitle}
             </h2>
             <p style={{ color: 'var(--deep-text)', marginBottom: '1rem' }}>
-              With over 4 decades of experience, Purohit Mukund Muley (Muley Guruji) has been guiding families
-              in Nashik and beyond with authentic Vedic rituals, deep spiritual wisdom, and trusted astrological insights.
+              {t.home.legacyBody}
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.4rem', display: 'grid', gap: '0.55rem' }}>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500 }}>
-                <CheckCircle2 size={18} color="#C59B27" /> 40+ Years of Experience
+                <CheckCircle2 size={18} color="#C59B27" /> {t.home.legacyPoint1}
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500 }}>
-                <CheckCircle2 size={18} color="#C59B27" /> Authentic Vedic Knowledge
+                <CheckCircle2 size={18} color="#C59B27" /> {t.home.legacyPoint2}
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 500 }}>
-                <CheckCircle2 size={18} color="#C59B27" /> Personalized Guidance
+                <CheckCircle2 size={18} color="#C59B27" /> {t.home.legacyPoint3}
               </li>
             </ul>
             <Link to="/about-guruji" className="btn btn-primary">
-              Know More <ArrowRight size={16} />
+              {t.home.knowMore}
             </Link>
           </div>
 
@@ -156,7 +158,7 @@ export default function HomePage() {
               || धर्मो रक्षति रक्षितः ||
             </div>
             <p style={{ fontStyle: 'italic', margin: '0 0 0.75rem', color: 'var(--deep-text)', fontSize: '1rem' }}>
-              “Dharma protects those who protect it.”
+              {t.home.dharmaQuote}
             </p>
             <LotusIcon size={28} />
           </div>
@@ -167,37 +169,37 @@ export default function HomePage() {
           <div className="trust-strip">
             <div className="trust-item">
               <ShieldCheck size={24} color="#C59B27" />
-              <span>Trusted &amp; Experienced<br /><small style={{ fontWeight: 400, color: 'var(--muted-text)' }}>(Since 1986)</small></span>
+              <span>{t.home.trust1Title}<br /><small style={{ fontWeight: 400, color: 'var(--muted-text)' }}>{t.home.trust1Sub}</small></span>
             </div>
             <div className="trust-item">
               <Users size={24} color="#C59B27" />
-              <span>Personalized<br />Consultation</span>
+              <span>{t.home.trust2Title}<br />{t.home.trust2Sub}</span>
             </div>
             <div className="trust-item">
               <BookOpen size={24} color="#C59B27" />
-              <span>Complete Ritual Guidance<br /><small style={{ fontWeight: 400, color: 'var(--muted-text)' }}>(Why, How &amp; Samagri)</small></span>
+              <span>{t.home.trust3Title}<br /><small style={{ fontWeight: 400, color: 'var(--muted-text)' }}>{t.home.trust3Sub}</small></span>
             </div>
             <div className="trust-item">
               <Sparkles size={24} color="#C59B27" />
-              <span>Spiritual Well-being<br />&amp; Prosperity</span>
+              <span>{t.home.trust4Title}<br />{t.home.trust4Sub}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. USEFUL CONTENT: Calendar 2027 & Rashibhavishya 2027 Highlights */}
+      {/* 5. USEFUL CONTENT */}
       <section className="section section-ivory">
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: '1.6rem', margin: 0 }}>Hindu Calendar 2027</h3>
+                <h3 style={{ fontSize: '1.6rem', margin: 0 }}>{t.home.calCardTitle}</h3>
                 <Link to="/hindu-calendar/2027/1" style={{ color: 'var(--maroon)', fontWeight: 600, fontSize: '0.9rem' }}>
-                  Open Calendar →
+                  {t.home.openCal}
                 </Link>
               </div>
               <p style={{ fontSize: '0.9rem', color: 'var(--muted-text)', marginTop: 0 }}>
-                Panchang, Tithi, Nakshatra, Rahu Kaal &amp; Shubh Muhurta (Nashik reference).
+                {t.home.calCardSub}
               </p>
               <div style={{ display: 'grid', gap: '0.65rem' }}>
                 {calendarHighlights.map((item) => (
@@ -226,13 +228,13 @@ export default function HomePage() {
 
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <h3 style={{ fontSize: '1.6rem', margin: 0 }}>Rashibhavishya 2027</h3>
+                <h3 style={{ fontSize: '1.6rem', margin: 0 }}>{t.home.rashiCardTitle}</h3>
                 <Link to="/jyotish" style={{ color: 'var(--maroon)', fontWeight: 600, fontSize: '0.9rem' }}>
-                  All 12 Rashis →
+                  {t.home.allRashis}
                 </Link>
               </div>
               <p style={{ fontSize: '0.9rem', color: 'var(--muted-text)', marginTop: 0 }}>
-                Explore 2027 annual and monthly Vedic Jyotish guidance across all 12 Rashis.
+                {t.home.rashiCardSub}
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.6rem' }}>
                 {rashis.map((r) => (
@@ -247,7 +249,7 @@ export default function HomePage() {
                       textAlign: 'center',
                     }}
                   >
-                    <div style={{ fontWeight: 700, color: 'var(--maroon)' }}>{r.name}</div>
+                    <div style={{ fontWeight: 700, color: 'var(--maroon)' }}>{tRashi(r.slug, r.name)}</div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--muted-text)' }}>{r.english_name}</div>
                   </Link>
                 ))}
@@ -257,18 +259,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. BOOK GURUJI BANNER - Full-Bleed Diya & Lotus */}
-      <section className="book-banner" style={{ backgroundImage: `url('/images/book-guruji-banner.jpg')` }}>
-        <div className="book-banner-overlay">
-          <h2 style={{ fontSize: '2.45rem', marginBottom: '0.35rem' }}>Book Guruji</h2>
-          <p style={{ fontSize: '1.08rem', margin: '0 0 1.25rem', color: 'var(--deep-text)' }}>
-            for Your Next Puja, Yagna or Astrological Consultation
-          </p>
-          <Link to="/contact" className="btn btn-primary">
-            Contact Us <ArrowRight size={16} />
-          </Link>
-        </div>
-      </section>
+      {/* 6. BOOK GURUJI BANNER */}
+      <BookGurujiBanner />
     </div>
   );
 }

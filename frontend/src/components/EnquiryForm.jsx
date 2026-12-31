@@ -2,15 +2,17 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Send, CheckCircle2 } from 'lucide-react';
 import { apiSend, buildWhatsAppUrl } from '../api';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function EnquiryForm({
   defaultService = 'General Vedic Guidance',
   defaultDate = '',
   sourcePage = '/',
-  ctaLabel = 'Send Enquiry to Guruji',
+  ctaLabel,
   whatsappNumber = '919822659451',
   compact = false,
 }) {
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     full_name: '',
     mobile: '',
@@ -53,12 +55,12 @@ export default function EnquiryForm({
   }.`;
 
   return (
-    <form className="card" onSubmit={handleSubmit} aria-label="Personal Enquiry Form">
+    <form className="card" onSubmit={handleSubmit} aria-label={t.form.title}>
       <h3 style={{ fontSize: compact ? '1.35rem' : '1.6rem', marginBottom: '0.35rem' }}>
-        Personal Guidance &amp; Enquiry
+        {t.form.title}
       </h3>
       <p style={{ fontSize: '0.9rem', color: 'var(--muted-text)', marginTop: 0 }}>
-        No online payments or fixed price lists. Share your details for personal guidance from Guruji.
+        {t.form.subtitle}
       </p>
 
       {error && (
@@ -74,20 +76,20 @@ export default function EnquiryForm({
       )}
 
       <div className="form-field">
-        <label htmlFor="enq-name">Full Name *</label>
+        <label htmlFor="enq-name">{t.form.name}</label>
         <input
           id="enq-name"
           className="form-control"
           required
           value={form.full_name}
           onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-          placeholder="Enter your full name"
+          placeholder={t.form.namePh}
         />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : '1fr 1fr', gap: '0.75rem' }}>
         <div className="form-field">
-          <label htmlFor="enq-mobile">Mobile Number *</label>
+          <label htmlFor="enq-mobile">{t.form.mobile}</label>
           <input
             id="enq-mobile"
             className="form-control"
@@ -99,20 +101,20 @@ export default function EnquiryForm({
           />
         </div>
         <div className="form-field">
-          <label htmlFor="enq-city">City / Location</label>
+          <label htmlFor="enq-city">{t.form.city}</label>
           <input
             id="enq-city"
             className="form-control"
             value={form.city}
             onChange={(e) => setForm({ ...form, city: e.target.value })}
-            placeholder="Nashik / Pune / Other"
+            placeholder="Nashik / Pune"
           />
         </div>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : '1fr 1fr', gap: '0.75rem' }}>
         <div className="form-field">
-          <label htmlFor="enq-service">Interested Service</label>
+          <label htmlFor="enq-service">{t.form.service}</label>
           <input
             id="enq-service"
             className="form-control"
@@ -121,7 +123,7 @@ export default function EnquiryForm({
           />
         </div>
         <div className="form-field">
-          <label htmlFor="enq-date">Preferred Date (Optional)</label>
+          <label htmlFor="enq-date">{t.form.prefDate}</label>
           <input
             id="enq-date"
             type="date"
@@ -133,14 +135,14 @@ export default function EnquiryForm({
       </div>
 
       <div className="form-field">
-        <label htmlFor="enq-msg">Message / Requirements</label>
+        <label htmlFor="enq-msg">{t.form.msg}</label>
         <textarea
           id="enq-msg"
           rows={3}
           className="form-control"
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
-          placeholder="Share family Gotra, venue, or questions for Guruji..."
+          placeholder={t.form.msgPh}
         />
       </div>
 
@@ -152,9 +154,9 @@ export default function EnquiryForm({
           style={{ marginTop: 4 }}
         />
         <span>
-          I consent to be contacted by Muley Guruji’s team regarding this enquiry. View{' '}
+          {t.form.consent}{' '}
           <Link to="/privacy-policy" style={{ color: 'var(--maroon)', textDecoration: 'underline' }}>
-            Privacy Policy
+            {t.form.privacyLink}
           </Link>.
         </span>
       </label>
@@ -162,7 +164,7 @@ export default function EnquiryForm({
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
         <button type="submit" className="btn btn-primary" disabled={submitting}>
           <Send size={16} />
-          {submitting ? 'Sending...' : ctaLabel}
+          {submitting ? t.form.sending : (ctaLabel || t.form.send)}
         </button>
         <a
           href={buildWhatsAppUrl(whatsappNumber, waText)}
@@ -171,7 +173,7 @@ export default function EnquiryForm({
           className="btn btn-whatsapp"
         >
           <MessageCircle size={16} />
-          WhatsApp Guruji
+          {t.form.whatsapp}
         </a>
       </div>
     </form>

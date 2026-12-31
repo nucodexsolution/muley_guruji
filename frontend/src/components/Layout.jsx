@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Calendar, ChevronDown, Menu, X, MapPin, Phone, Mail, MessageCircle, Search, Youtube, Facebook, Instagram } from 'lucide-react';
+import { Calendar, ChevronDown, Menu, X, MapPin, Phone, Mail, MessageCircle, Youtube, Facebook, Instagram } from 'lucide-react';
 import { apiGet, buildWhatsAppUrl } from '../api';
+import { useLanguage } from '../i18n/LanguageContext';
+import { LANGUAGES } from '../i18n/translations';
 
 export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [settings, setSettings] = useState({});
   const location = useLocation();
+  const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
     setMobileOpen(false);
@@ -19,35 +22,35 @@ export default function Layout({ children }) {
   const waNumber = settings.whatsapp_number || '919822659451';
   const phoneDisplay = (settings.phone || '+91 9822659451').replace(/\s*\(Placeholder\)/gi, '');
   const emailDisplay = (settings.email || 'Contact@mmuleyguruji.com').replace(/\s*\(Placeholder\)/gi, '');
-  const addressDisplay = settings.address || 'Nashik, Maharashtra';
+  const addressDisplay = lang === 'en' ? (settings.address || t.footer.address) : t.footer.address;
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="site-header">
         <div className="container header-inner">
-          <Link to="/" className="brand-lockup" aria-label="Purohit Mukund Muley Home">
+          <Link to="/" className="brand-lockup" aria-label={t.brandName}>
             <span className="brand-om" aria-hidden="true">ॐ</span>
             <div>
-              <div className="brand-title">Purohit Mukund Muley</div>
+              <div className="brand-title">{t.brandName}</div>
               <div className="brand-sub">
-                <span>Muley Guruji</span>
+                <span>{t.brandAlias}</span>
                 <span>•</span>
-                <span lang="mr">परंपरा • श्रद्धा • संस्कार</span>
+                <span lang="mr">{t.brandTagline}</span>
               </div>
             </div>
           </Link>
 
           <nav className="nav-desktop" aria-label="Primary Navigation">
             <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Home
+              {t.nav.home}
             </NavLink>
 
             <div className="nav-item">
               <NavLink to="/puja-vidhi" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Puja Vidhis <ChevronDown size={14} />
+                {t.nav.pujaVidhis} <ChevronDown size={14} />
               </NavLink>
               <div className="nav-dropdown">
-                <Link to="/puja-vidhi">All 12 Puja &amp; Vidhis</Link>
+                <Link to="/puja-vidhi">{t.nav.allPujas}</Link>
                 <Link to="/puja-vidhi/ganesh-puja-ganesh-sthapana">Ganesh Puja &amp; Sthapana</Link>
                 <Link to="/puja-vidhi/satyanarayan-puja">Satyanarayan Puja</Link>
                 <Link to="/puja-vidhi/griha-pravesh-puja">Griha Pravesh Puja</Link>
@@ -58,10 +61,10 @@ export default function Layout({ children }) {
 
             <div className="nav-item">
               <NavLink to="/yadnya-havan" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Yagnas &amp; Havans <ChevronDown size={14} />
+                {t.nav.yagnasHavans} <ChevronDown size={14} />
               </NavLink>
               <div className="nav-dropdown">
-                <Link to="/yadnya-havan">All 9 Yagnas &amp; Havans</Link>
+                <Link to="/yadnya-havan">{t.nav.allYagnas}</Link>
                 <Link to="/yadnya-havan/ganapati-havan">Ganapati Havan</Link>
                 <Link to="/yadnya-havan/maha-mrityunjaya-havan">Maha Mrityunjaya Havan</Link>
                 <Link to="/yadnya-havan/rudra-yadnya">Rudra Yadnya</Link>
@@ -72,40 +75,54 @@ export default function Layout({ children }) {
 
             <div className="nav-item">
               <NavLink to="/jyotish" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                Jyotish <ChevronDown size={14} />
+                {t.nav.jyotish} <ChevronDown size={14} />
               </NavLink>
               <div className="nav-dropdown">
-                <Link to="/jyotish">Rashibhavishya 2027 (12 Rashis)</Link>
-                <Link to="/hindu-calendar/2027/1">Hindu Calendar 2027 &amp; Muhurta</Link>
-                <Link to="/knowledge-centre">Vedic Knowledge Centre</Link>
+                <Link to="/jyotish">{t.nav.rashi2027}</Link>
+                <Link to="/hindu-calendar/2027/1">{t.nav.calendar2027}</Link>
+                <Link to="/knowledge-centre">{t.nav.knowledgeCentre}</Link>
               </div>
             </div>
 
             <NavLink to="/vastu" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Vastu
+              {t.nav.vastu}
             </NavLink>
 
             <div className="nav-item">
               <NavLink to="/about-guruji" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                About <ChevronDown size={14} />
+                {t.nav.about} <ChevronDown size={14} />
               </NavLink>
               <div className="nav-dropdown">
-                <Link to="/about-guruji">About Muley Guruji</Link>
-                <Link to="/hindu-calendar/2027/1">Hindu Calendar 2027</Link>
-                <Link to="/knowledge-centre">Knowledge Centre</Link>
-                <Link to="/search">Search Website</Link>
+                <Link to="/about-guruji">{t.nav.aboutGuruji}</Link>
+                <Link to="/hindu-calendar/2027/1">{t.nav.calendar2027}</Link>
+                <Link to="/knowledge-centre">{t.nav.knowledgeCentre}</Link>
+                <Link to="/search">{t.nav.searchWebsite}</Link>
               </div>
             </div>
 
             <NavLink to="/contact" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-              Contact
+              {t.nav.contact}
             </NavLink>
           </nav>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+            <div className="lang-switcher" role="group" aria-label="Select Language">
+              {LANGUAGES.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  onClick={() => setLang(l.code)}
+                  className={`lang-btn ${lang === l.code ? 'active' : ''}`}
+                  aria-pressed={lang === l.code}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+
             <Link to="/contact" className="btn btn-primary header-cta-desktop">
               <Calendar size={16} />
-              Book Guruji
+              {t.nav.bookGuruji}
             </Link>
             <button
               type="button"
@@ -121,16 +138,16 @@ export default function Layout({ children }) {
         {mobileOpen && (
           <div style={{ background: 'var(--surface-ivory)', borderTop: '1px solid var(--gold-soft)', padding: '1rem 1.25rem' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <Link to="/" className="nav-link">Home</Link>
-              <Link to="/puja-vidhi" className="nav-link">Puja &amp; Vidhis (12)</Link>
-              <Link to="/yadnya-havan" className="nav-link">Yagnas &amp; Havans (9)</Link>
-              <Link to="/jyotish" className="nav-link">Rashibhavishya 2027</Link>
-              <Link to="/hindu-calendar/2027/1" className="nav-link">Hindu Calendar 2027</Link>
-              <Link to="/vastu" className="nav-link">Vastu Guidance</Link>
-              <Link to="/knowledge-centre" className="nav-link">Knowledge Centre</Link>
-              <Link to="/about-guruji" className="nav-link">About Guruji</Link>
+              <Link to="/" className="nav-link">{t.nav.home}</Link>
+              <Link to="/puja-vidhi" className="nav-link">{t.nav.allPujas}</Link>
+              <Link to="/yadnya-havan" className="nav-link">{t.nav.allYagnas}</Link>
+              <Link to="/jyotish" className="nav-link">{t.nav.rashi2027}</Link>
+              <Link to="/hindu-calendar/2027/1" className="nav-link">{t.nav.calendar2027}</Link>
+              <Link to="/vastu" className="nav-link">{t.nav.vastu}</Link>
+              <Link to="/knowledge-centre" className="nav-link">{t.nav.knowledgeCentre}</Link>
+              <Link to="/about-guruji" className="nav-link">{t.nav.aboutGuruji}</Link>
               <Link to="/contact" className="btn btn-primary" style={{ marginTop: '0.5rem' }}>
-                <Calendar size={16} /> Book Guruji / Enquire
+                <Calendar size={16} /> {t.nav.bookGuruji}
               </Link>
             </div>
           </div>
@@ -139,7 +156,6 @@ export default function Layout({ children }) {
 
       <main style={{ flex: 1 }}>{children}</main>
 
-      {/* Reference-matching Maroon Contact Strip */}
       <div className="maroon-contact-bar">
         <div className="container maroon-contact-inner">
           <div className="maroon-contact-items">
@@ -186,17 +202,17 @@ export default function Layout({ children }) {
         <div className="container">
           <div className="gold-divider" style={{ margin: '0 0 0.45rem' }}>
             <span style={{ color: 'var(--deep-text)', fontWeight: 500 }}>
-              © 2026 Purohit Mukund Muley (Muley Guruji). All Rights Reserved.
+              {t.footer.rights}
             </span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', fontSize: '0.8rem' }}>
-            <Link to="/hindu-calendar/2027/1">Calendar 2027</Link>
+            <Link to="/hindu-calendar/2027/1">{t.footer.calendarLink}</Link>
             <span>•</span>
-            <Link to="/jyotish">Rashibhavishya 2027</Link>
+            <Link to="/jyotish">{t.footer.rashiLink}</Link>
             <span>•</span>
-            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/privacy-policy">{t.footer.privacy}</Link>
             <span>•</span>
-            <Link to="/terms">Terms</Link>
+            <Link to="/terms">{t.footer.terms}</Link>
           </div>
         </div>
       </footer>

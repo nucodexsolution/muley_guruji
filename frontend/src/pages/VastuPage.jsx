@@ -1,56 +1,57 @@
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Home, Building2, Compass } from 'lucide-react';
 import BookGurujiBanner from '../components/BookGurujiBanner';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function VastuPage() {
+  const { t } = useLanguage();
+
   return (
     <div>
-      {/* Exact Replica of Vastu.png Hero */}
       <section className="hero-section">
         <div
           className="hero-bg-image"
           style={{ backgroundImage: `url('/images/vastu-shastra-hero.png')` }}
           role="img"
-          aria-label="Purohit Mukund Muley Vastu Shastra Consultation"
+          aria-label={t.vastu.title}
         />
         <div className="hero-bg-fade" />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-content" style={{ maxWidth: 600, textAlign: 'left' }}>
             <span className="duration-pill" style={{ marginBottom: '0.75rem', fontWeight: 700, color: 'var(--saffron)' }}>
-              HARMONY, PROSPERITY &amp; PEACE • SINCE 1986
+              {t.vastu.badge}
             </span>
-            <h1 className="hero-title">Vastu Shastra Guidance for Harmony &amp; Prosperity</h1>
+            <h1 className="hero-title">{t.vastu.title}</h1>
             <p style={{ fontSize: '1.05rem', fontWeight: 600, color: 'var(--deep-text)', margin: '0 0 0.65rem' }}>
-              Traditional Vedic Spatial Wisdom to Align Your Living and Working Spaces with Cosmic Energies — Without Structural Demolition
+              {t.vastu.sub1}
             </p>
             <p style={{ fontSize: '0.94rem', color: 'var(--muted-text)', margin: '0 0 1.15rem' }}>
-              Purohit Mukund Muley (Muley Guruji) provides practical, authentic Vastu Shastra consultations in Nashik and remotely across India.
+              {t.vastu.sub2}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.55rem 1rem', marginBottom: '1.35rem', fontSize: '0.9rem', fontWeight: 600 }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> Ancient Vedic Principles</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> Non-Destructive Solutions</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> Site &amp; Floorplan Analysis</span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> Residential &amp; Commercial</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> {t.vastu.p1}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> {t.vastu.p2}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> {t.vastu.p3}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><CheckCircle2 size={16} color="#C59B27" /> {t.vastu.p4}</span>
             </div>
 
             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
-              <a href="#vastu-services" className="btn btn-primary">Explore Vastu Services →</a>
+              <a href="#vastu-services" className="btn btn-primary">{t.vastu.exploreBtn}</a>
               <Link to="/puja-vidhi/vastu-shanti-puja" style={{ fontWeight: 600, color: 'var(--maroon)', textDecoration: 'underline' }}>
-                Vastu Shanti Puja
+                {t.vastu.shantiLink}
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Our Vastu Services 3-Column Grid */}
       <section id="vastu-services" className="section">
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
-            <h2 style={{ fontSize: '2.15rem' }}>Our Vastu Services</h2>
+            <h2 style={{ fontSize: '2.15rem' }}>{t.vastu.servicesTitle}</h2>
             <p style={{ color: 'var(--muted-text)', margin: 0 }}>
-              Residential, Commercial &amp; New Construction Consultations
+              {t.vastu.servicesSub}
             </p>
           </div>
 
@@ -90,7 +91,7 @@ export default function VastuPage() {
                   </div>
                 </div>
                 <Link to={`/vastu/${slug}`} style={{ marginTop: '1rem', fontWeight: 600, color: 'var(--maroon)' }}>
-                  View Details →
+                  {t.vastu.viewDetails}
                 </Link>
               </article>
             ))}
@@ -98,7 +99,6 @@ export default function VastuPage() {
         </div>
       </section>
 
-      {/* Practical, Non-Destructive Vedic Remedies */}
       <section className="section section-ivory">
         <div className="container legacy-grid">
           <div className="temple-arch-frame">
@@ -106,9 +106,9 @@ export default function VastuPage() {
           </div>
 
           <div>
-            <div className="hero-eyebrow">Non-Destructive Remedies</div>
+            <div className="hero-eyebrow">{t.vastu.remediesEyebrow}</div>
             <h2 style={{ fontSize: '2.05rem', marginBottom: '0.85rem' }}>
-              Practical, Non-Destructive Vedic Remedies
+              {t.vastu.remediesTitle}
             </h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.4rem', display: 'grid', gap: '0.65rem', fontSize: '0.92rem' }}>
               <li><CheckCircle2 size={16} color="#C59B27" style={{ verticalAlign: 'middle', marginRight: 6 }} /><strong>Element Balancing:</strong> Rectifying Vastu Doshas using natural arrangements and sacred yantras.</li>
@@ -117,8 +117,8 @@ export default function VastuPage() {
               <li><CheckCircle2 size={16} color="#C59B27" style={{ verticalAlign: 'middle', marginRight: 6 }} /><strong>Directional Pujas &amp; Havans:</strong> Vastu Shanti Puja and Navagraha remedies.</li>
             </ul>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-              <Link to="/contact" className="btn btn-primary">Schedule Site Visit →</Link>
-              <span style={{ fontSize: '0.85rem', color: 'var(--muted-text)' }}>Remote floor plan analysis also available</span>
+              <Link to="/contact" className="btn btn-primary">{t.vastu.scheduleVisit}</Link>
+              <span style={{ fontSize: '0.85rem', color: 'var(--muted-text)' }}>{t.vastu.remoteNote}</span>
             </div>
           </div>
 
@@ -127,13 +127,13 @@ export default function VastuPage() {
               || वास्तु पूजा प्रशमनं<br />सर्वदोष निवारणम् ||
             </div>
             <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--deep-text)' }}>
-              Traditional &amp; Spiritual Corrections Without Demolition
+              {t.vastu.scrollSub}
             </p>
           </div>
         </div>
       </section>
 
-      <BookGurujiBanner subtitle="for Your Home, Office, or Land Vastu Consultation" />
+      <BookGurujiBanner subtitle={t.vastu.bannerSub} />
     </div>
   );
 }
