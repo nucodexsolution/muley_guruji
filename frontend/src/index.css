@@ -162,6 +162,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: #FFFFFF;
 }
 
+.mobile-menu-btn {
+  display: none;
+}
+
 .nav-dropdown {
   position: absolute;
   top: 100%;
@@ -971,10 +975,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .whatsapp-fab:hover {
   transform: translateY(-3px) scale(1.04);
   box-shadow: 0 14px 30px rgba(31, 122, 62, 0.48);
-}
-
-.mobile-menu-btn {
-  display: none;
 }
 
 /* Badges */
