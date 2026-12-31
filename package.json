@@ -6,7 +6,7 @@
   "scripts": {
     "postinstall": "npm --prefix backend-node install",
     "install:all": "npm --prefix backend-node install && npm --prefix frontend install",
-    "build": "npm --prefix backend-node install && npm --prefix frontend install && npm --prefix frontend run build",
+    "build": "npm --prefix backend-node install && npm --prefix frontend install && npm --prefix frontend run build && node -e \"const fs=require('fs'); fs.cpSync('frontend/dist','backend-node/public',{recursive:true});\"",
     "start": "node backend-node/src/server.js"
   },
   "engines": {

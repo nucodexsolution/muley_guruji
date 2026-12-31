@@ -19,8 +19,15 @@ app.use(express.json({ limit: '2mb' }));
 app.use('/api', publicRoutes);
 app.use('/api/admin', adminRoutes);
 
-const frontendDist = path.join(__dirname, '..', '..', 'frontend', 'dist');
-if (fs.existsSync(frontendDist)) {
+const candidateDistPaths = [
+  path.join(__dirname, '..', 'public'),
+  path.join(__dirname, '..', '..', 'frontend', 'dist'),
+  path.join(process.cwd(), 'frontend', 'dist'),
+  path.join(process.cwd(), 'backend-node', 'public'),
+];
+const frontendDist = candidateDistPaths.find((p) => fs.existsSync(path.join(p, 'index.html')));
+
+if (frontendDist) {
   app.use(express.static(frontendDist));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) return next();
@@ -28,7 +35,7 @@ if (fs.existsSync(frontendDist)) {
   });
 } else {
   app.get('/', (req, res) => {
-    res.status(500).send('Frontend build (frontend/dist) not found. Run npm run build.');
+    res.status(500).send(`Frontend build not found. Checked: ${candidateDistPaths.join(', ')}`);
   });
 }
 
